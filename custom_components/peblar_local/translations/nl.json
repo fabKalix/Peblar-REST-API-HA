@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbind met je Peblar-laadpaal",
+        "description": "Schakel de lokale REST API in bij de geavanceerde instellingen in de webinterface van de laadpaal en kopieer daar het API-token.",
+        "data": { "host": "Host / IP-adres", "token": "API-token" }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw authenticeren",
+        "data": { "token": "API-token" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken. Is de lokale REST API ingeschakeld en klopt de host?",
+      "invalid_auth": "Ongeldig API-token",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Deze laadpaal is al geconfigureerd",
+      "reauth_successful": "Opnieuw authenticeren geslaagd"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "max_current": "Maximale laadstroom (A) – 16 voor 11 kW, 32 voor 22 kW modellen" }
+      }
+    }
+  },
+  "services": {
+    "authorize_charge_session": {
+      "name": "Laadsessie autoriseren",
+      "description": "Autoriseer of deautoriseer een laadsessie met een RFID-pas of alias uit de lokale lijst van de laadpaal.",
+      "fields": {
+        "config_entry_id": { "name": "Laadpaal", "description": "De Peblar-configuratie-invoer." },
+        "token": { "name": "Token", "description": "RFID-token (moet in de lokale lijst staan)." },
+        "name": { "name": "Naam", "description": "Alias van het token (moet in de lokale lijst staan)." }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_phase_1": { "name": "Stroom fase 1" },
+      "current_phase_2": { "name": "Stroom fase 2" },
+      "current_phase_3": { "name": "Stroom fase 3" },
+      "voltage_phase_1": { "name": "Spanning fase 1" },
+      "voltage_phase_2": { "name": "Spanning fase 2" },
+      "voltage_phase_3": { "name": "Spanning fase 3" },
+      "power_phase_1": { "name": "Vermogen fase 1" },
+      "power_phase_2": { "name": "Vermogen fase 2" },
+      "power_phase_3": { "name": "Vermogen fase 3" },
+      "power_total": { "name": "Vermogen" },
+      "energy_total": { "name": "Totale energie" },
+      "energy_session": { "name": "Sessie-energie" },
+      "cp_state": { "name": "Control pilot-status" },
+      "charge_current_limit": { "name": "Laadstroomlimiet" },
+      "charge_current_limit_actual": { "name": "Werkelijke laadstroomlimiet" },
+      "charge_current_limit_source": { "name": "Bron laadstroomlimiet" },
+      "wlan_signal": { "name": "Wifi-signaalsterkte" },
+      "cellular_signal": { "name": "Mobiel signaalsterkte" },
+      "uptime": { "name": "Uptime" },
+      "active_errors": { "name": "Actieve fouten" },
+      "active_warnings": { "name": "Actieve waarschuwingen" }
+    },
+    "binary_sensor": {
+      "vehicle_connected": { "name": "Voertuig aangesloten" },
+      "charging": { "name": "Laden" },
+      "socket_lock": { "name": "Aansluitpuntvergrendeling" }
+    },
+    "number": {
+      "charge_current_limit_set": { "name": "Laadstroom" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Laden ingeschakeld" },
+      "force_single_phase": { "name": "Enkelfasig laden forceren" }
+    }
+  }
+}

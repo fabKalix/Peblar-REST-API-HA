@@ -1,0 +1,13 @@
+authorize_charge_session:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: peblar_local
+    token:
+      selector:
+        text:
+    name:
+      selector:
+        text:

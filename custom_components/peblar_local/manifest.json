@@ -1,0 +1,12 @@
+{
+  "domain": "peblar_local",
+  "name": "Peblar (Local REST API)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://developer.peblar.com/local-rest-api",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://example.invalid/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

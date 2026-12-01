@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Peblar charger",
+        "description": "Enable the local REST API in the advanced settings of the charger's web interface and copy the API token from there.",
+        "data": { "host": "Host / IP address", "token": "API token" }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "data": { "token": "API token" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Is the local REST API enabled and the host correct?",
+      "invalid_auth": "Invalid API token",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This charger is already configured",
+      "reauth_successful": "Re-authentication successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "max_current": "Maximum charge current (A) – 16 for 11 kW, 32 for 22 kW models" }
+      }
+    }
+  },
+  "services": {
+    "authorize_charge_session": {
+      "name": "Authorize charge session",
+      "description": "(De)authorize a charge session using an RFID token or alias from the charger's local list.",
+      "fields": {
+        "config_entry_id": { "name": "Charger", "description": "The Peblar config entry." },
+        "token": { "name": "Token", "description": "RFID token (must be in the local list)." },
+        "name": { "name": "Name", "description": "Alias of the token (must be in the local list)." }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_phase_1": { "name": "Current phase 1" },
+      "current_phase_2": { "name": "Current phase 2" },
+      "current_phase_3": { "name": "Current phase 3" },
+      "voltage_phase_1": { "name": "Voltage phase 1" },
+      "voltage_phase_2": { "name": "Voltage phase 2" },
+      "voltage_phase_3": { "name": "Voltage phase 3" },
+      "power_phase_1": { "name": "Power phase 1" },
+      "power_phase_2": { "name": "Power phase 2" },
+      "power_phase_3": { "name": "Power phase 3" },
+      "power_total": { "name": "Power" },
+      "energy_total": { "name": "Lifetime energy" },
+      "energy_session": { "name": "Session energy" },
+      "cp_state": { "name": "Control pilot state" },
+      "charge_current_limit": { "name": "Charge current limit" },
+      "charge_current_limit_actual": { "name": "Actual charge current limit" },
+      "charge_current_limit_source": { "name": "Charge current limit source" },
+      "wlan_signal": { "name": "WLAN signal strength" },
+      "cellular_signal": { "name": "Cellular signal strength" },
+      "uptime": { "name": "Uptime" },
+      "active_errors": { "name": "Active errors" },
+      "active_warnings": { "name": "Active warnings" }
+    },
+    "binary_sensor": {
+      "vehicle_connected": { "name": "Vehicle connected" },
+      "charging": { "name": "Charging" },
+      "socket_lock": { "name": "Socket lock" }
+    },
+    "number": {
+      "charge_current_limit_set": { "name": "Charge current" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Charging enabled" },
+      "force_single_phase": { "name": "Force single phase" }
+    }
+  }
+}
